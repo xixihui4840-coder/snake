@@ -1,0 +1,370 @@
+/* Apple风格的贪吃蛇游戏 CSS */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    background: linear-gradient(135deg, #f5f5f7 0%, #e2e2e7 50%, #d1d1d6 100%);
+    color: #1d1d1f;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+    line-height: 1.47059;
+    font-weight: 400;
+    letter-spacing: -0.022em;
+    background-attachment: fixed;
+}
+
+.apple-container {
+    max-width: 1000px;
+    width: 100%;
+    background-color: rgba(255, 255, 255, 0.8);
+    border-radius: 18px;
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
+    padding: 40px;
+    text-align: center;
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+}
+
+.apple-header {
+    margin-bottom: 30px;
+}
+
+.apple-title {
+    font-size: 48px;
+    font-weight: 600;
+    letter-spacing: -0.003em;
+    color: #1d1d1f;
+    margin-bottom: 8px;
+}
+
+.apple-subtitle {
+    font-size: 24px;
+    font-weight: 400;
+    color: #86868b;
+    letter-spacing: 0.009em;
+}
+
+.apple-game-panel {
+    margin-bottom: 30px;
+}
+
+.apple-metrics {
+    display: flex;
+    justify-content: center;
+    margin-top: 30px;
+    flex-wrap: wrap;
+    width: 100%;
+}
+
+.apple-metrics-row {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    max-width: 600px;
+    margin: 0 auto;
+    flex-wrap: wrap;
+}
+
+.apple-metric-item {
+    padding: 16px 24px;
+    min-width: 120px;
+    flex: 1;
+    transition: transform 0.3s ease;
+}
+
+.apple-metric-item:hover {
+    transform: translateY(-2px);
+}
+
+.apple-metric-label {
+    font-size: 14px;
+    color: #86868b;
+    margin-bottom: 4px;
+    font-weight: 500;
+}
+
+.apple-metric-value {
+    font-size: 28px;
+    font-weight: 600;
+    color: #1d1d1f;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.apple-speed-control {
+    background-color: rgba(0, 0, 0, 0.03);
+    border-radius: 12px;
+    padding: 16px 24px;
+    width: 100%;
+    max-width: 100%;
+    margin: 20px auto 30px;
+}
+
+.apple-slider {
+    -webkit-appearance: none;
+    width: 100%;
+    height: 4px;
+    border-radius: 2px;
+    background: #d2d2d7;
+    outline: none;
+    margin-top: 12px;
+}
+
+.apple-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: #0071e3;
+    cursor: pointer;
+    box-shadow: 0 0 0 4px rgba(0, 113, 227, 0.1);
+    transition: all 0.2s ease;
+}
+
+.apple-slider::-webkit-slider-thumb:hover {
+    box-shadow: 0 0 0 6px rgba(0, 113, 227, 0.2);
+}
+
+.apple-slider::-moz-range-thumb {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: #0071e3;
+    cursor: pointer;
+    box-shadow: 0 0 0 4px rgba(0, 113, 227, 0.1);
+    transition: all 0.2s ease;
+    border: none;
+}
+
+.apple-slider::-moz-range-thumb:hover {
+    box-shadow: 0 0 0 6px rgba(0, 113, 227, 0.2);
+}
+
+.apple-game-container {
+    margin: 0 auto 20px;
+    position: relative;
+    display: flex;
+    justify-content: center;
+}
+
+#gameCanvas {
+    background-color: #000;
+    border-radius: 12px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+    transition: transform 0.3s ease;
+    max-width: 100%;
+    height: auto;
+}
+
+#gameCanvas:hover {
+    transform: scale(1.01);
+}
+
+.apple-game-controls {
+    position: absolute;
+    bottom: 20px;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+}
+
+.apple-game-container:hover .apple-game-controls,
+.apple-game-controls.show {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.apple-button-circle {
+    width: 50px;
+    height: 50px;
+    font-size: 20px;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    outline: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    line-height: 1;
+    text-align: center;
+    padding: 0;
+}
+
+.apple-button-primary {
+    background-color: #0071e3;
+    color: white;
+}
+
+.apple-button-primary:hover {
+    background-color: #0077ed;
+    box-shadow: 0 4px 12px rgba(0, 113, 227, 0.4);
+    transform: translateY(-2px);
+}
+
+.apple-button-active,
+.apple-button-primary:active {
+    transform: scale(0.9);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+
+.apple-button-secondary {
+    background-color: rgba(255, 255, 255, 0.8);
+    color: #1d1d1f;
+}
+
+.apple-button-secondary:hover {
+    background-color: rgba(255, 255, 255, 0.9);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    transform: translateY(-2px);
+}
+
+/* 游戏结束时的按钮样式 */
+.apple-game-controls.show {
+    bottom: 80px;
+    opacity: 1;
+    pointer-events: auto;
+    z-index: 10;
+}
+
+.apple-button-danger {
+    background-color: #ff3b30;
+    color: white;
+}
+
+.apple-button-danger:hover {
+    background-color: #ff453a;
+    box-shadow: 0 4px 12px rgba(255, 59, 48, 0.4);
+    transform: translateY(-2px);
+}
+
+.apple-button-danger:active {
+    transform: scale(0.9);
+    box-shadow: 0 2px 6px rgba(255, 59, 48, 0.2);
+}
+
+.apple-button-secondary:active {
+    transform: scale(0.96);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+/* 按钮样式已移至下方统一定义 */
+
+.apple-instructions {
+    background-color: rgba(0, 0, 0, 0.03);
+    border-radius: 18px;
+    padding: 30px;
+    margin-bottom: 30px;
+    text-align: left;
+}
+
+.apple-section-title {
+    font-size: 24px;
+    font-weight: 600;
+    margin-bottom: 20px;
+    color: #1d1d1f;
+}
+
+.apple-instruction-items {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+}
+
+.apple-instruction-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.apple-instruction-icon {
+    font-size: 28px;
+    background-color: rgba(0, 0, 0, 0.05);
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 12px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.apple-instruction-icon:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+}
+
+.apple-instruction-item p {
+    font-size: 17px;
+    color: #1d1d1f;
+    line-height: 1.4;
+}
+
+.apple-footer {
+    margin-top: 20px;
+    font-size: 12px;
+    color: #86868b;
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+    .apple-container {
+        padding: 30px 20px;
+    }
+    
+    .apple-title {
+        font-size: 36px;
+    }
+    
+    .apple-subtitle {
+        font-size: 20px;
+    }
+    
+    .apple-metrics-row {
+        flex-direction: row;
+        justify-content: space-between;
+        gap: 15px;
+        padding: 0 10px;
+    }
+    
+    .apple-speed-control {
+        width: 100%;
+        padding: 16px 15px;
+    }
+    
+    #gameCanvas {
+        width: 100%;
+        height: auto;
+    }
+    
+    .apple-button-circle {
+        width: 45px;
+        height: 45px;
+        font-size: 18px;
+    }
+    
+    .apple-instruction-items {
+        grid-template-columns: 1fr;
+    }
+    
+    .apple-instruction-icon {
+        width: 60px;
+        height: 60px;
+        font-size: 24px;
+    }
+}

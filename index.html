@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>贪吃蛇小游戏</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- 使用系统默认字体 -->
+</head>
+<body>
+    <div class="apple-container">
+        <header class="apple-header">
+            <h1 class="apple-title">贪吃蛇</h1>
+            <p class="apple-subtitle">简约·流畅·有趣</p>
+        </header>
+        <div class="apple-game-panel">
+            <div class="apple-metrics">
+                <div class="apple-metrics-row">
+                    <div class="apple-metric-item">
+                        <div class="apple-metric-label">分数</div>
+                        <div class="apple-metric-value" id="score">0</div>
+                    </div>
+                    <div class="apple-metric-item">
+                        <div class="apple-metric-label">最高分</div>
+                        <div class="apple-metric-value" id="highScore">0</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="apple-game-container">
+            <canvas id="gameCanvas" width="600" height="500"></canvas>
+            <div class="apple-game-controls">
+                <button id="startBtn" class="apple-button-circle apple-button-primary" aria-label="开始游戏">▶</button>
+                <button id="pauseBtn" class="apple-button-circle apple-button-secondary" aria-label="暂停">⏸</button>
+                <button id="restartBtn" class="apple-button-circle apple-button-danger" aria-label="重新开始">↻</button>
+            </div>
+        </div>
+        <div class="apple-speed-control">
+            <div class="apple-metric-label">速度 <span id="speedValue">7</span></div>
+            <input type="range" id="speedRange" min="1" max="15" value="7" step="1" class="apple-slider">
+        </div>
+        <div class="apple-instructions">
+            <h2 class="apple-section-title">游戏说明</h2>
+            <div class="apple-instruction-items">
+                <div class="apple-instruction-item">
+                    <div class="apple-instruction-icon">🎮</div>
+                    <p>使用键盘方向键控制蛇的移动方向</p>
+                </div>
+                <div class="apple-instruction-item">
+                    <div class="apple-instruction-icon">🍎</div>
+                    <p>吃到食物可以增加分数和蛇的长度</p>
+                </div>
+                <div class="apple-instruction-item">
+                    <div class="apple-instruction-icon">💥</div>
+                    <p>撞到墙壁或自己的身体游戏结束</p>
+                </div>
+            </div>
+        </div>
+        <footer class="apple-footer">
+            <p>© 2023 贪吃蛇游戏 · 精心设计</p>
+        </footer>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
